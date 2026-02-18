@@ -70,7 +70,7 @@ export interface Grade {
   matiereId: string;
   trimestre: 1 | 2 | 3;
   note: number;
-  type: 'controle' | 'devoir' | 'examen';
+  type: 'controle' | 'devoir' | 'examen' | 'tp' | 'oral';
 }
 
 // Bulletin Types
