@@ -444,184 +444,29 @@ export const initializeData = () => {
     },
   ];
 
-  studentUsers.push(...students);
-
-// Create student users and students
-const studentUsers: User[] = [
-  {
-    id: generateId(),
-    nom: 'Durand',
-    prenom: 'Léa',
-    email: 'lea.durand@student.local',
-    telephone: '06.77.77.77.77',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Marchand',
-    prenom: 'Thomas',
-    email: 'thomas.marchand@student.local',
-    telephone: '06.88.88.88.88',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Leclerc',
-    prenom: 'Julie',
-    email: 'julie.leclerc@student.local',
-    telephone: '06.99.99.99.99',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Petit',
-    prenom: 'Marc',
-    email: 'marc.petit@student.local',
-    telephone: '07.00.00.00.00',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Fontaine',
-    prenom: 'Alice',
-    email: 'alice.fontaine@student.local',
-    telephone: '07.11.11.11.11',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Rousseau',
-    prenom: 'Paul',
-    email: 'paul.rousseau@student.local',
-    telephone: '07.22.22.22.22',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Berger',
-    prenom: 'Camille',
-    email: 'camille.berger@student.local',
-    telephone: '07.33.33.33.33',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Garnier',
-    prenom: 'Nicolas',
-    email: 'nicolas.garnier@student.local',
-    telephone: '07.44.44.44.44',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Chevalier',
-    prenom: 'Emma',
-    email: 'emma.chevalier@student.local',
-    telephone: '07.55.55.55.55',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Robert',
-    prenom: 'Lucas',
-    email: 'lucas.robert@student.local',
-    telephone: '07.66.66.66.66',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Fournier',
-    prenom: 'Chloé',
-    email: 'chloe.fournier@student.local',
-    telephone: '07.77.77.77.77',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-  {
-    id: generateId(),
-    nom: 'Girard',
-    prenom: 'Hugo',
-    email: 'hugo.girard@student.local',
-    telephone: '07.88.88.88.88',
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-  },
-];
-
 studentUsers.forEach(u => userStorage.add(u));
 
-// Create students
+// Create students array
 const students: Student[] = []
-const studentUsers: User[] = []
 
-// Generate more students for better demo data
-const firstNames = ['Jean', 'Marie', 'Pierre', 'Sophie', 'Lucas', 'Emma', 'Mohamed', 'Amina', 'Rabe', 'Nirina', 'Andry', 'Feno', 'Mialy', 'Tiana', 'Sahondra', 'Hery', 'Voahary', 'Fitia', 'Rakoto', 'Razafy']
-const lastNames = ['Dupont', 'Martin', 'Bernard', 'Robert', 'Richard', 'Durand', 'Moreau', 'Laurent', 'Simon', 'Michel', 'Rakoto', 'Razafindrabe', 'Andriamialisoa', 'Ramananarivo', 'Randrianarisoa', 'Rasolohery', 'Ravelonarivo', 'Rajaonarivelo', 'Rakotomalala', 'Razafimahaleo']
-
-for (let i = 0; i < 20; i++) { // 20 students instead of 10
-  const firstName = firstNames[i % firstNames.length]
-  const lastName = lastNames[i % lastNames.length]
-  const classIndex = i % classes.length
-
-  const studentUser: User = {
+// Create student records
+studentUsers.forEach((studentUser, index) => {
+  const classIndex = index % classes.length
+  
+  const student: Student = {
     id: generateId(),
-    nom: lastName,
-    prenom: firstName,
-    email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}${i}@school.local`,
-    telephone: `07.12.34.${String(i).padStart(2, '0')}.${String(i).padStart(2, '0')}`,
-    role: 'eleve',
-    matricule: generateMatricule('eleve'),
-    dateCreation: new Date().toISOString(),
-    statut: 'actif',
-    password: 'eleve123',
-    studentStorage.add(student)
-  }
+    userId: studentUser.id,
+    classe: classes[classIndex].id,
+    dateNaissance: new Date(2005 + Math.floor(Math.random() * 3), Math.floor(Math.random() * 12), Math.floor(Math.random() * 28) + 1).toISOString(),
+    dateInscription: new Date().toISOString(),
+    paiementStatut: 'impayé',
+    parentId: '',
+    statut: 'inscrit',
+  };
+  
+  students.push(student);
+  studentStorage.add(student);
+});
 
   // Update class with number of students
   classes.forEach(c => {
